@@ -1,0 +1,95 @@
+/* Réutilisation du style global */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1628 0%, #1a2d5a 50%, #0d1f3c 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  animation: fadeIn 0.5s ease;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2.5rem 2.8rem;
+  width: 100%;
+  max-width: 430px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+}
+
+.title {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  margin: 0 0 2rem;
+}
+
+/* Grille des rôles */
+.role-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.role-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 120px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.role-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.role-icon {
+  font-size: 28px;
+}
+
+.role-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin {
+  border-color: #3b7fe8;
+}
+
+.user {
+  border-color: #28a745;
+}
+
+.footer {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  margin-top: 1.5rem;
+  text-align: center;
+}

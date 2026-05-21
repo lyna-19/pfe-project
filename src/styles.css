@@ -1,0 +1,58 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-deep:        #060d1a;
+  --bg-base:        #091120;
+  --bg-surface:     #0d1929;
+  --bg-elevated:    #111f35;
+  --bg-hover:       rgba(255,255,255,0.04);
+
+  --blue-400:       #60a5fa;
+  --blue-500:       #3b7fe8;
+  --blue-600:       #2563eb;
+  --blue-glow:      rgba(59,127,232,0.25);
+  --blue-subtle:    rgba(59,127,232,0.08);
+  --blue-border:    rgba(59,127,232,0.18);
+
+  --green-400:      #4ade80;
+  --red-400:        #f87171;
+  --amber-400:      #fbbf24;
+
+  --text-primary:   #f0f4ff;
+  --text-secondary: #9ec5ff;
+  --text-muted:     rgba(158,197,255,0.5);
+  --text-faint:     rgba(158,197,255,0.32);
+
+  --radius-sm:      8px;
+  --radius-md:      12px;
+  --radius-lg:      18px;
+  --radius-xl:      24px;
+  --radius-pill:    40px;
+
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.25);
+  --shadow-md:      0 6px 24px rgba(0,0,0,0.35);
+  --shadow-lg:      0 20px 60px rgba(0,0,0,0.5);
+  --shadow-blue:    0 6px 20px rgba(59,127,232,0.3);
+
+  --transition-fast: 0.15s ease;
+  --transition-med:  0.25s cubic-bezier(.4,0,.2,1);
+  --transition-slow: 0.4s cubic-bezier(.4,0,.2,1);
+
+  --font-main: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-deep);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
+}

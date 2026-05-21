@@ -1,0 +1,38 @@
+<div class="page">
+
+  <div class="card">
+
+    <!-- LOGO VALUE -->
+    <div class="logo-wrapper">
+      <!-- Réutilisation du logo SVG -->
+      <svg class="logo-svg" width="140" height="48" viewBox="0 0 140 48" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="14,7 26,7 20,20" fill="#1a1a1a"/>
+        <polygon points="20,20 26,7 26,20" fill="#E8862A"/>
+        <polygon points="14,7 20,20 8,20" fill="#1a1a1a"/>
+        <text x="34" y="24" font-family="'Segoe UI', Arial, sans-serif"
+              font-size="22" font-weight="700" fill="white" letter-spacing="1.5">VALUE</text>
+      </svg>
+    </div>
+
+    <!-- TITRE -->
+    <h1 class="title">Smart BI System</h1>
+    <p class="subtitle">Choisissez votre rôle</p>
+
+    <!-- BOUTONS RÔLES -->
+    <div class="role-grid">
+      <button class="role-btn admin" (click)="selectRole('admin')">
+        <span class="role-icon">👨‍💼</span>
+        <span class="role-label">Admin</span>
+      </button>
+
+      <button class="role-btn user" (click)="selectRole('user')">
+        <span class="role-icon">👤</span>
+        <span class="role-label">User</span>
+      </button>
+    </div>
+
+  </div>
+
+  <p class="footer">© 2025 VALUE — Smart BI System</p>
+
+</div>

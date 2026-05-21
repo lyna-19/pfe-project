@@ -1,0 +1,793 @@
+<div class="chat-app admin-app">
+
+  <!-- ===== SIDEBAR GAUCHE ===== -->
+  <aside class="sidebar" (click)="closeMenu()">
+    
+    <!-- Logo / Branding -->
+    <div class="sidebar-brand">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h2>VALUE</h2>
+        <span>Admin BI</span>
+      </div>
+    </div>
+
+    <!-- Nouvelle conversation -->
+    <button class="new-chat-btn" (click)="showChatView(); createNewChat()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Nouvelle conversation</span>
+    </button>
+
+    <!-- Navigation Admin -->
+    <div class="admin-nav">
+      <button class="admin-nav-btn" (click)="showChatView()" [class.active]="showChat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Chat BI</span>
+      </button>
+      <button class="admin-nav-btn" (click)="goToUserManagement()" [class.active]="showUserManagement">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Gestion utilisateurs</span>
+      </button>
+      <button class="admin-nav-btn" (click)="goToAudit()" [class.active]="showAudit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Audit IT</span>
+      </button>
+      <button class="admin-nav-btn" (click)="goToSettings()" [class.active]="showSettings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Paramétrage</span>
+      </button>
+    </div>
+
+    <!-- Historique (visible uniquement en mode Chat) -->
+    <div class="history-section" *ngIf="showChat">
+      <div class="history-header">Historique</div>
+      <div class="conversations-list">
+        <div *ngFor="let conv of conversations" 
+             class="conversation-item"
+             [class.active]="conv.active"
+             [class.pinned]="conv.pinned"
+             (click)="selectConversation(conv)">
+          
+          <div class="conv-icon" *ngIf="!conv.pinned && !conv.favorite">💬</div>
+          <div class="conv-icon pinned-icon" *ngIf="conv.pinned">📌</div>
+          <div class="conv-icon favorite-icon" *ngIf="conv.favorite && !conv.pinned">⭐</div>
+          
+          <div class="conv-details">
+            <div class="conv-title">
+              {{ conv.title }}
+              <span class="favorite-badge" *ngIf="conv.favorite">⭐</span>
+            </div>
+            <div class="conv-date">{{ formatDate(conv.date) }}</div>
+          </div>
+          
+          <!-- Menu à 3 points -->
+          <div class="conv-menu-container">
+            <button class="conv-menu-btn" (click)="openMenu(conv.id, $event)">⋮</button>
+            <div class="conv-menu-dropdown" *ngIf="activeMenuConversationId === conv.id" (click)="$event.stopPropagation()">
+              <button class="menu-item" (click)="openRenameModal(conv, $event)">
+                <span>✏️</span> Renommer
+              </button>
+              <button class="menu-item" (click)="exportConversation(conv.id, $event)">
+                <span>📎</span> Exporter
+              </button>
+              <button class="menu-item" (click)="toggleFavorite(conv, $event)">
+                <span>⭐</span> {{ conv.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+              </button>
+              <button class="menu-item" (click)="togglePin(conv, $event)">
+                <span>{{ conv.pinned ? '📍' : '📌' }}</span> {{ conv.pinned ? 'Désépingler' : 'Épingler' }}
+              </button>
+              <hr class="menu-divider">
+              <button class="menu-item delete" (click)="deleteConversation(conv.id, $event)">
+                <span>🗑️</span> Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="conversations.length === 0" class="no-history">
+          <p>Aucune conversation</p>
+          <button (click)="createNewChat()">Commencer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer sidebar -->
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <span class="admin-shield">🛡️</span>
+        <span>Mode Administrateur</span>
+      </div>
+      
+      <div class="user-info" (click)="openProfileModal()">
+        <div class="user-avatar">
+          {{ currentUser?.username?.charAt(0)?.toUpperCase() || 'A' }}
+        </div>
+        <div class="user-details">
+          <div class="user-name">{{ currentUser?.username || 'Administrateur' }}</div>
+          <div class="user-role admin-role">Administrateur</div>
+        </div>
+      </div>
+      
+      <button class="sidebar-action-btn" (click)="openFavoritesPanel()">
+        <span>⭐</span> Mes favoris
+      </button>
+      
+      <button class="sidebar-action-btn" (click)="openAboutModal()">
+        <span>ℹ️</span> À propos
+      </button>
+      
+      <button class="logout-btn" (click)="logout()">
+        <span>🚪</span> Déconnexion
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ===== ZONE CENTRALE ===== -->
+  <main class="main-content" (click)="closeMenu()">
+
+    <!-- ==================== VUE CHAT BI ==================== -->
+    <div *ngIf="showChat" class="chat-container">
+
+      <div class="chat-header">
+        <div class="header-left">
+          <div class="welcome-text">
+            <h1>BI Conversationnelle <span class="admin-tag">ADMIN</span></h1>
+            <p>Posez vos questions en langage naturel, obtenez des insights instantanés</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="status-indicator">
+            <span class="dot admin-dot"></span>
+            <span>Mode Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="messages-area" #messagesContainer>
+        <div class="messages-container">
+          <div *ngFor="let msg of messages" 
+               class="message-wrapper" 
+               [class.user-message]="msg.role === 'user'"
+               [class.bot-message]="msg.role === 'bot'">
+            
+            <div class="message-avatar">
+              <div *ngIf="msg.role === 'bot'" class="bot-avatar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div *ngIf="msg.role === 'user'" class="user-avatar-msg">
+                {{ currentUser?.username?.charAt(0)?.toUpperCase() || 'A' }}
+              </div>
+            </div>
+            
+            <div class="message-content">
+              <div class="message-header-info">
+                <span class="message-sender">{{ msg.role === 'user' ? 'Administrateur' : 'Assistant BI' }}</span>
+                <span class="message-time">{{ msg.time }}</span>
+              </div>
+              <div class="message-text" [innerHTML]="formatMessage(msg.text)"></div>
+            </div>
+          </div>
+          
+          <div *ngIf="isTyping" class="typing-indicator">
+            <div class="typing-avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span class="typing-text">Assistant BI réfléchit...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        
+        <div class="suggestions-section">
+          <div class="suggestions-title">Suggestions</div>
+          <div class="suggestions-list">
+            <button *ngFor="let suggestion of suggestions" class="suggestion-btn" (click)="useSuggestion(suggestion)">
+              {{ suggestion }}
+            </button>
+          </div>
+        </div>
+        
+        <div class="quick-actions">
+          <button *ngFor="let action of quickActions" class="quick-action-btn" (click)="sendQuick(action)">
+            {{ action }}
+          </button>
+        </div>
+        
+        <div class="input-container">
+          <textarea [(ngModel)]="userInput"
+                    placeholder="Posez votre question BI..."
+                    (keydown.enter)="onEnter($event)"
+                    rows="1"
+                    class="chat-input"></textarea>
+          <button class="send-btn" (click)="send()" [disabled]="!userInput.trim()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-note">Appuyez sur Entrée pour envoyer</div>
+        
+      </div>
+
+    </div>
+
+    <!-- ==================== VUE GESTION UTILISATEURS ==================== -->
+    <div *ngIf="showUserManagement" class="users-section">
+      <h2>👥 Gestion des utilisateurs</h2>
+      
+      <div *ngIf="userErrorMessage" class="error-message">
+        <span>⚠️</span> {{ userErrorMessage }}
+      </div>
+      <div *ngIf="userSuccessMessage" class="success-message">
+        <span>✅</span> {{ userSuccessMessage }}
+      </div>
+
+      <div class="user-actions">
+        <button (click)="showAddUserForm = !showAddUserForm" [class.active]="showAddUserForm">
+          ➕ Ajouter un utilisateur
+        </button>
+        <button (click)="loadUsers()">🔄 Actualiser</button>
+      </div>
+
+      <div class="filters-bar" style="margin-bottom: 20px;">
+        <div class="filter-group">
+          <label>Rechercher</label>
+          <input type="text" placeholder="Nom d'utilisateur" [(ngModel)]="userSearchTerm" (input)="applyUserFilters()">
+        </div>
+        <div class="filter-group">
+          <label>Rôle</label>
+          <select [(ngModel)]="userRoleFilter" (change)="applyUserFilters()">
+            <option value="">Tous</option>
+            <option value="admin">Administrateur</option>
+            <option value="user">Utilisateur</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Statut</label>
+          <select [(ngModel)]="userStatusFilter" (change)="applyUserFilters()">
+            <option value="">Tous</option>
+            <option value="active">Actif</option>
+            <option value="inactive">Inactif</option>
+          </select>
+        </div>
+      </div>
+
+      <div *ngIf="showAddUserForm" class="form-card">
+        <h3>📝 Nouvel utilisateur</h3>
+        <div class="form-group-row">
+          <input type="text" placeholder="Nom d'utilisateur" [(ngModel)]="newUser.username">
+          <input type="password" placeholder="Mot de passe" [(ngModel)]="newUser.password">
+          <select [(ngModel)]="newUser.role">
+            <option value="user">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+          <button class="btn-primary" (click)="addUser()">Créer</button>
+          <button class="btn-cancel" (click)="showAddUserForm = false">Annuler</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Utilisateur</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>Date création</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filteredUsersList">
+              <td><strong>{{ user.username }}</strong></td>
+              <td>
+                <span class="badge" [class.admin]="user.role === 'admin'" [class.user]="user.role === 'user'">
+                  {{ user.role === 'admin' ? 'Administrateur' : 'Utilisateur' }}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge" [class.active]="user.active" [class.inactive]="!user.active" (click)="toggleUserStatus(user)">
+                  {{ user.active ? 'Actif' : 'Inactif' }}
+                </span>
+              </td>
+              <td>{{ user.createdAt | date:'dd/MM/yyyy' }}</td>
+              <td class="actions-cell">
+                <button class="btn-update" (click)="openUpdateUserModal(user)">✏️ Modifier</button>
+                <button class="btn-delete" (click)="confirmDeleteUser(user)">🗑️ Supprimer</button>
+               </td>
+             </tr>
+            <tr *ngIf="filteredUsersList.length === 0">
+              <td colspan="5" class="empty-row">Aucun utilisateur trouvé</td>
+             </tr>
+          </tbody>
+         </table>
+      </div>
+    </div>
+
+    <!-- ==================== VUE AUDIT IT ==================== -->
+    <div *ngIf="showAudit" class="audit-section">
+      <div class="section-header">
+        <h2>🔍 Audit IT & Traçabilité</h2>
+        <p>Suivi des connexions, actions et performances système</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ auditStats.totalSessions }}</div>
+            <div class="stat-label">Sessions totales</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ auditStats.uniqueUsers }}</div>
+            <div class="stat-label">Utilisateurs uniques</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ auditStats.totalQuestions }}</div>
+            <div class="stat-label">Questions posées</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ auditStats.averageSessionDuration }}s</div>
+            <div class="stat-label">Durée moyenne</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Utilisateur</label>
+          <input type="text" placeholder="Filtrer par utilisateur" [(ngModel)]="auditFilters.username" (input)="applyAuditFilters()">
+        </div>
+        <div class="filter-group">
+          <label>Action</label>
+          <select [(ngModel)]="auditFilters.action" (change)="applyAuditFilters()">
+            <option value="">Toutes</option>
+            <option value="LOGIN">Connexion</option>
+            <option value="LOGOUT">Déconnexion</option>
+            <option value="SEND_MESSAGE">Message</option>
+            <option value="CREATE_USER">Création user</option>
+            <option value="UPDATE_USER">Modification user</option>
+            <option value="DELETE_USER">Suppression user</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Date début</label>
+          <input type="date" [(ngModel)]="auditFilters.startDate" (change)="applyAuditFilters()">
+        </div>
+        <div class="filter-group">
+          <label>Date fin</label>
+          <input type="date" [(ngModel)]="auditFilters.endDate" (change)="applyAuditFilters()">
+        </div>
+        <button class="btn-refresh" (click)="resetAuditFilters()">🔄 Réinitialiser</button>
+        <button class="btn-export" (click)="exportAuditLogs()">📎 Exporter CSV</button>
+      </div>
+
+      <div class="table-wrapper">
+        <h3>📋 Historique des actions</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Utilisateur</th>
+              <th>Rôle</th>
+              <th>Action</th>
+              <th>Détails</th>
+              <th>Session</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of filteredAuditLogs">
+              <td>{{ log.timestamp | date:'dd/MM/yy HH:mm:ss' }}</td>
+              <td><strong>{{ log.username }}</strong></td>
+              <td><span class="role-badge" [class.admin]="log.role === 'admin'">{{ log.role }}</span></td>
+              <td>
+                <span class="session-status" [class.status-active]="log.action === 'LOGIN'" [class.status-closed]="log.action === 'LOGOUT'">
+                  {{ log.action }}
+                </span>
+               </td>
+              <td>{{ log.details | slice:0:60 }}{{ log.details.length > 60 ? '...' : '' }}</td>
+              <td>
+                <button class="btn-details" (click)="viewSessionDetails(log.sessionId)">Voir session</button>
+               </td>
+             </tr>
+            <tr *ngIf="filteredAuditLogs.length === 0">
+              <td colspan="6" class="empty-row">Aucun log trouvé</td>
+             </tr>
+          </tbody>
+         </table>
+      </div>
+    </div>
+
+    <!-- ==================== VUE PARAMÉTRAGE ==================== -->
+    <div *ngIf="showSettings" class="settings-section">
+      <h2>⚙️ Paramétrage</h2>
+      <div class="settings-card">
+        <p>🔧 Page en développement</p>
+        <p style="font-size: 12px; margin-top: 8px;">Les fonctionnalités de paramétrage seront disponibles prochainement.</p>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- ==================== PANEL FAVORIS ==================== -->
+<div *ngIf="showFavoritesPanel" class="panel-overlay" (click)="closeFavoritesPanel()">
+  <div class="favorites-panel" (click)="$event.stopPropagation()">
+    <div class="panel-header">
+      <h3>⭐ Mes favoris</h3>
+      <button class="panel-close" (click)="closeFavoritesPanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div *ngIf="favoritesList.length === 0" class="empty-state">
+        <p>Aucun favori pour le moment</p>
+        <small>Cliquez sur le menu ⋮ d'une conversation</small>
+      </div>
+      <div *ngFor="let fav of favoritesList" class="favorite-item">
+        <div class="fav-content" (click)="loadFavoriteConversation(fav)">
+          <div class="fav-title">{{ fav.title }}</div>
+          <div class="fav-preview">{{ fav.messages[fav.messages.length-1]?.text | slice:0:80 }}...</div>
+          <div class="fav-date">{{ fav.date | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+        <button class="fav-delete" (click)="removeFavoriteFromPanel(fav.id, $event)">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL PROFIL ==================== -->
+<div *ngIf="showProfileModal" class="modal-overlay" (click)="closeProfileModal()">
+  <div class="modal-content modal-profile" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>👤 Mon profil</h3>
+      <button class="modal-close" (click)="closeProfileModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      
+      <div class="profile-header">
+        <div class="profile-avatar">
+          {{ profile.username?.charAt(0)?.toUpperCase() || 'U' }}
+        </div>
+        <div class="profile-badge" [class.admin-badge]="profile.role === 'ADMIN'">
+          {{ profile.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}
+        </div>
+      </div>
+      
+      <div class="profile-section">
+        <div class="section-title">📝 Informations</div>
+        
+        <div class="form-group">
+          <label>Nom d'utilisateur</label>
+          <input type="text" [value]="profile.username" class="form-input" readonly disabled>
+          <small class="input-hint">Le nom d'utilisateur ne peut pas être modifié</small>
+        </div>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="profile-section">
+        <div class="section-title">🔒 Changer le mot de passe</div>
+        
+        <div class="form-group">
+          <label>Mot de passe actuel</label>
+          <input type="password" [(ngModel)]="oldPassword" class="form-input" placeholder="Entrez votre mot de passe actuel">
+        </div>
+        
+        <div class="form-group">
+          <label>Nouveau mot de passe</label>
+          <input type="password" [(ngModel)]="newPassword" class="form-input" placeholder="Nouveau mot de passe" (input)="checkPasswordStrength(newPassword)">
+          
+          <div class="password-requirements" *ngIf="newPassword && newPassword.length > 0">
+            <div class="req-title">Critères requis :</div>
+            <ul class="req-list">
+              <li [class.valid]="newPassword.length >= 12">✓ Au moins 12 caractères</li>
+              <li [class.valid]="hasUpperCase(newPassword)">✓ Au moins une lettre majuscule</li>
+              <li [class.valid]="hasNumber(newPassword)">✓ Au moins un chiffre</li>
+              <li [class.valid]="checkSymbol(newPassword)">✓ Au moins un symbole (!@#$%^&*...)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Confirmer le mot de passe</label>
+          <input type="password" [(ngModel)]="confirmPassword" class="form-input" placeholder="Confirmez le nouveau mot de passe">
+          <div class="password-match" *ngIf="confirmPassword && newPassword !== confirmPassword">
+            ⚠️ Les mots de passe ne correspondent pas
+          </div>
+        </div>
+        
+        <small class="password-hint">💡 Laissez vide si vous ne voulez pas changer votre mot de passe</small>
+      </div>
+      
+      <div *ngIf="profileMessage" class="message-info" [class.error]="profileIsError">
+        <pre>{{ profileMessage }}</pre>
+      </div>
+      
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeProfileModal()">Annuler</button>
+      <button class="btn-save" (click)="saveProfile()">Changer le mot de passe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL RENOMMER ==================== -->
+<div *ngIf="showRenameModal" class="modal-overlay" (click)="closeRenameModal()">
+  <div class="modal-content modal-rename" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>✏️ Renommer la conversation</h3>
+      <button class="modal-close" (click)="closeRenameModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Titre de la conversation</label>
+        <input 
+          type="text" 
+          [(ngModel)]="renameConversationTitle" 
+          class="form-input"
+          placeholder="Entrez un nouveau titre"
+          (keyup.enter)="saveRename()"
+          autofocus>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeRenameModal()">Annuler</button>
+      <button class="btn-save" (click)="saveRename()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL MODIFIER UTILISATEUR ==================== -->
+<div *ngIf="showUpdateUserModal" class="modal-overlay" (click)="closeUpdateUserModal()">
+  <div class="modal-content modal-update" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>✏️ Modifier l'utilisateur</h3>
+      <button class="modal-close" (click)="closeUpdateUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="update-info-card">
+        <div class="current-info">
+          <p><strong>ID:</strong> {{ selectedUser?.id }}</p>
+          <p><strong>Date création:</strong> {{ selectedUser?.createdAt | date:'dd/MM/yyyy' }}</p>
+        </div>
+      </div>
+      <div class="update-form">
+        <div class="form-group-update">
+          <label>Nom d'utilisateur</label>
+          <input type="text" [(ngModel)]="updateUserData.username" class="update-input">
+        </div>
+        <div class="form-group-update">
+          <label>Rôle</label>
+          <select [(ngModel)]="updateUserData.role" class="update-select">
+            <option value="user">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="form-group-update">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="updateUserData.active" class="update-checkbox">
+            Compte actif
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeUpdateUserModal()">Annuler</button>
+      <button class="btn-verify" (click)="updateUser()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL CONFIRMER SUPPRESSION ==================== -->
+<div *ngIf="showConfirmDeleteModal" class="modal-overlay" (click)="closeConfirmDeleteModal()">
+  <div class="modal-content modal-confirm" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>⚠️ Confirmer la suppression</h3>
+      <button class="modal-close" (click)="closeConfirmDeleteModal()">✕</button>
+    </div>
+    <div class="modal-body confirm-body">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-message">
+        Êtes-vous sûr de vouloir supprimer l'utilisateur <strong>{{ userToDelete?.username }}</strong> ?
+      </div>
+      <div class="changes-list">
+        <p>⚠️ Cette action est irréversible :</p>
+        <ul>
+          <li>L'utilisateur ne pourra plus se connecter</li>
+          <li>Toutes ses données seront supprimées</li>
+          <li>Cette action sera enregistrée dans l'audit</li>
+        </ul>
+      </div>
+      <div class="confirm-warning">Cette action ne peut pas être annulée.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeConfirmDeleteModal()">Annuler</button>
+      <button class="btn-confirm" (click)="deleteUser()">Confirmer la suppression</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL DÉTAILS SESSION ==================== -->
+<div *ngIf="showSessionDetailsModal" class="modal-overlay" (click)="closeSessionDetailsModal()">
+  <div class="modal-content modal-large" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>📋 Détails de la session</h3>
+      <button class="modal-close" (click)="closeSessionDetailsModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="session-info-card">
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Utilisateur</span>
+            <span class="info-value">{{ sessionDetails?.username }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Rôle</span>
+            <span class="info-value">{{ sessionDetails?.role }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Connexion</span>
+            <span class="info-value">{{ sessionDetails?.loginTime | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Déconnexion</span>
+            <span class="info-value">{{ sessionDetails?.logoutTime | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Durée</span>
+            <span class="info-value">{{ sessionDetails?.duration }} secondes</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Messages</span>
+            <span class="info-value">{{ sessionDetails?.messageCount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        💬 Questions posées
+        <span class="question-count-badge">{{ sessionDetails?.questions?.length }} questions</span>
+      </div>
+      <div class="questions-container">
+        <div *ngFor="let q of sessionDetails?.questions; let i = index" class="question-item">
+          <div class="question-number">{{ i+1 }}</div>
+          <div class="question-text">{{ q }}</div>
+        </div>
+        <div *ngIf="sessionDetails?.questions?.length === 0" class="empty-message">Aucune question enregistrée</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeSessionDetailsModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL À PROPOS ==================== -->
+<div *ngIf="showAboutModal" class="modal-overlay" (click)="closeAboutModal()">
+  <div class="modal-content modal-about" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>🤖 Assistant BI Conversationnelle</h3>
+      <button class="modal-close" (click)="closeAboutModal()">✕</button>
+    </div>
+    <div class="modal-body about-body">
+      
+      <div class="about-section">
+        <div class="about-icon">🎯</div>
+        <div class="about-text">
+          <h4>Qu'est-ce que l'Assistant BI ?</h4>
+          <p>Un assistant intelligent qui vous permet d'interroger vos données en langage naturel. Posez vos questions, obtenez des analyses instantanées.</p>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-icon">⚡</div>
+        <div class="about-text">
+          <h4>Fonctionnalités</h4>
+          <ul>
+            <li>💬 <strong>Chat interactif</strong> - Dialoguez avec l'assistant</li>
+            <li>📜 <strong>Historique</strong> - Toutes vos conversations sont sauvegardées</li>
+            <li>📌 <strong>Épingler</strong> - Gardez les conversations importantes en haut</li>
+            <li>⭐ <strong>Favoris</strong> - Retrouvez facilement vos discussions préférées</li>
+            <li>📎 <strong>Exporter</strong> - Sauvegardez vos conversations en fichier</li>
+            <li>✏️ <strong>Renommer</strong> - Personnalisez le titre de vos conversations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-icon">💬</div>
+        <div class="about-text">
+          <h4>Exemples de questions</h4>
+          <div class="example-questions">
+            <span class="example-tag">📊 Quel est le chiffre d'affaires total ?</span>
+            <span class="example-tag">🏆 Quels sont les produits les plus vendus ?</span>
+            <span class="example-tag">📍 Analyse des ventes par région</span>
+            <span class="example-tag">📈 Tendance de croissance mensuelle</span>
+            <span class="example-tag">🎯 Quels sont les objectifs 2024 ?</span>
+            <span class="example-tag">👥 Combien d'utilisateurs actifs ?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-icon">📊</div>
+        <div class="about-text">
+          <h4>Données disponibles</h4>
+          <div class="data-grid">
+            <div class="data-item">💰 Ventes et chiffre d'affaires</div>
+            <div class="data-item">🏆 Top produits</div>
+            <div class="data-item">📍 Performances par région</div>
+            <div class="data-item">📈 Tendances mensuelles</div>
+            <div class="data-item">🎯 Objectifs et KPIs</div>
+            <div class="data-item">👥 Statistiques utilisateurs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-footer">
+        <p>Version 1.0.0 | © 2026 VALUE BI</p>
+        <p>Application BI Conversationnelle</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeAboutModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST NOTIFICATION ==================== -->
+<div *ngIf="showToast" class="toast-notification" [class.toast-success]="toastType === 'success'" [class.toast-error]="toastType === 'error'" [class.toast-warning]="toastType === 'warning'">
+  <div class="toast-icon">
+    <span *ngIf="toastType === 'success'">✅</span>
+    <span *ngIf="toastType === 'error'">❌</span>
+    <span *ngIf="toastType === 'warning'">⚠️</span>
+  </div>
+  <div class="toast-content">
+    <div class="toast-title">{{ toastTitle }}</div>
+    <div class="toast-message">{{ toastMessage }}</div>
+  </div>
+  <button class="toast-close" (click)="showToast = false">✕</button>
+</div>

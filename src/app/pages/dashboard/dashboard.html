@@ -1,0 +1,157 @@
+<div class="chat-app">
+
+  <!-- ===== SIDEBAR GAUCHE ===== -->
+  <aside class="sidebar">
+    
+    <!-- Logo / Brand -->
+    <div class="sidebar-brand">
+      <div class="logo">✨</div>
+      <h2>VALUE</h2>
+    </div>
+
+    <!-- Nouvelle conversation -->
+    <button class="new-chat-btn" (click)="createNewChat()">
+      <span>+</span> Nouvelle conversation
+    </button>
+
+    <!-- Historique des conversations -->
+    <div class="history-section">
+      <div class="history-header">
+        <span>Historique</span>
+      </div>
+      
+      <div class="conversations-list">
+        <div *ngFor="let conv of conversations" 
+             class="conversation-item"
+             [class.active]="conv.active"
+             (click)="selectConversation(conv)">
+          
+          <div class="conv-icon">💬</div>
+          <div class="conv-details">
+            <div class="conv-title">{{ conv.title }}</div>
+            <div class="conv-date">{{ formatDate(conv.date) }}</div>
+          </div>
+          
+          <button class="delete-conv" (click)="deleteConversation(conv.id, $event)" title="Supprimer">
+            🗑️
+          </button>
+        </div>
+        
+        <div *ngIf="conversations.length === 0" class="no-history">
+          <p>Aucune conversation</p>
+          <button (click)="createNewChat()">Commencer une nouvelle conversation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer sidebar - Infos utilisateur -->
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">
+          {{ currentUser?.username?.charAt(0)?.toUpperCase() || 'U' }}
+        </div>
+        <div class="user-details">
+          <div class="user-name">{{ currentUser?.username || 'Utilisateur' }}</div>
+          <div class="user-role">Utilisateur</div>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        🚪 Déconnexion
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ===== ZONE CENTRALE ===== -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="logo-large">
+          <span class="logo-icon">✨</span>
+          <span class="logo-text">VALUE <span class="logo-sub">Smart BI</span></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator">
+          <span class="dot"></span>
+          <span>Prêt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone des messages -->
+    <div class="messages-area" #messagesContainer>
+      
+      <div class="messages-container">
+        
+        <!-- Messages -->
+        <div *ngFor="let msg of messages" 
+             class="message-wrapper" 
+             [class.user-message]="msg.role === 'user'"
+             [class.bot-message]="msg.role === 'bot'">
+          
+          <div class="message-avatar">
+            <div *ngIf="msg.role === 'bot'" class="bot-avatar">✨</div>
+            <div *ngIf="msg.role === 'user'" class="user-avatar-msg">
+              {{ currentUser?.username?.charAt(0)?.toUpperCase() || 'U' }}
+            </div>
+          </div>
+          
+          <div class="message-content">
+            <div class="message-text">{{ msg.text }}</div>
+            <div class="message-time">{{ msg.time }}</div>
+          </div>
+          
+        </div>
+        
+        <!-- Indicateur de frappe -->
+        <div *ngIf="isTyping" class="typing-indicator">
+          <div class="typing-avatar">✨</div>
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="typing-text">BI réfléchit...</span>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    <!-- Zone d'input et suggestions -->
+    <div class="input-area">
+      
+      <!-- Quick actions / Suggestions -->
+      <div class="quick-suggestions">
+        <button *ngFor="let action of quickActions" 
+                class="suggestion-btn"
+                (click)="sendQuick(action)">
+          {{ action }}
+        </button>
+      </div>
+      
+      <!-- Input bar - LIGNE CORRIGÉE ICI -->
+      <div class="input-container">
+        <textarea [(ngModel)]="userInput"
+                  placeholder="Posez votre question BI..."
+                  (keydown.enter)="onEnter($event)"
+                  rows="1"
+                  class="chat-input"></textarea>
+        
+        <button class="send-btn" (click)="send()" [disabled]="!userInput.trim()">
+          <span>➤</span>
+        </button>
+      </div>
+      
+      <div class="input-note">
+        Appuyez sur Entrée pour envoyer
+      </div>
+      
+    </div>
+
+  </main>
+
+</div>

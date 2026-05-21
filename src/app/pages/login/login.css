@@ -1,0 +1,277 @@
+/* ===========================
+   PAGE BACKGROUND
+=========================== */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1628 0%, #1a2d5a 50%, #0d1f3c 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   CARD
+=========================== */
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2.5rem 2.8rem;
+  width: 100%;
+  max-width: 430px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===========================
+   LOGO
+=========================== */
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+}
+
+/* ===========================
+   TITRE
+=========================== */
+.title {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  text-align: center;
+  margin: 0 0 2rem;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 0 14px;
+  gap: 10px;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+}
+
+.input-group:focus-within {
+  box-shadow: 0 0 0 2px rgba(59, 127, 232, 0.5);
+}
+
+.input-icon {
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.input-field {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 13px 0;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+}
+
+.input-field::placeholder {
+  color: #aaa;
+}
+
+.eye-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.eye-btn:hover {
+  color: #555;
+}
+
+/* ===========================
+   ERREUR
+=========================== */
+.error {
+  color: #ff6b6b;
+  font-size: 13px;
+  text-align: center;
+  margin: -0.4rem 0 0.8rem;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+/* ===========================
+   BOUTON SIGN IN
+=========================== */
+.btn-signin {
+  width: 100%;
+  background: #3b7fe8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn-signin:hover:not(:disabled) {
+  background: #2a6dd4;
+}
+
+.btn-signin:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-signin:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   SPINNER
+=========================== */
+.spinner-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===========================
+   SÉPARATEUR
+=========================== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.6rem 0 1.4rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.divider span {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* ===========================
+   GRILLE DES VALEURS
+=========================== */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.value-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: default;
+}
+
+.value-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.value-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.value-label {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.footer {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem 1.5rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
